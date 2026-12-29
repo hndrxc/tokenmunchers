@@ -152,7 +152,7 @@ func (p *snapshot) valid(s *sourceLedger, harness string) bool {
 // Run polls the durable queue until cancellation. It reports only fixed messages
 // and status codes; responses and transport errors can contain sensitive data.
 func (c *Collector) Run(ctx context.Context, report func(error)) {
-	const interval = 5 * time.Second
+	const interval = 60 * time.Second
 	blocked := make(map[string]bool, 2)
 	timer := time.NewTimer(0)
 	defer timer.Stop()

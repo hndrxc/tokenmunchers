@@ -27,7 +27,7 @@ All reads run as the signed-in user, with row-level security (RLS) applied. The 
 | Charts, streaks, model mix | `usage_daily_all` view (daily totals + imported history + published Claude Code/Codex contributions) |
 | Activity feed, recent calls | `recent_activity`, over ingest events and eligible committed contributions |
 | Live now | `live_sessions` (a heartbeat in the last 90 s) |
-| Live updates | Supabase Realtime for ingest call events and presence; Activity contributions and totals refresh every 30 seconds |
+| Live updates | Supabase Realtime for ingest call events and presence; Activity contributions and totals refresh every 5 minutes while the tab is visible |
 
 The database is documented in the [Supabase README](../supabase/README.md).
 
@@ -35,7 +35,7 @@ The leaderboard's period picker selects what each column shows and also drives e
 
 ## Claude Code and Codex
 
-[Munch](../proxy/README.md) reports supported proxy-routed calls through ingest. Opt-in desktop collection reports eligible local Claude Code sessions in Claude Desktop and local Codex desktop sessions through `/functions/v1/contributions`. Once committed, eligible live requests with exact counts appear in **Activity** and member recent calls with **Claude Code** or **Codex** badges. The badges identify the harness, not necessarily the desktop app. Contributions arrive on the next poll (roughly every 30 seconds) and don't create **Live now** presence; ingest updates still arrive over Realtime.
+[Munch](../proxy/README.md) reports supported proxy-routed calls through ingest. Opt-in desktop collection reports eligible local Claude Code sessions in Claude Desktop and local Codex desktop sessions through `/functions/v1/contributions`. Once committed, eligible live requests with exact counts appear in **Activity** and member recent calls with **Claude Code** or **Codex** badges. The badges identify the harness, not necessarily the desktop app. Contributions arrive on the next poll (roughly every 5 minutes while the tab is visible) and don't create **Live now** presence; ingest updates still arrive over Realtime.
 
 **Activity** on the home page and **Recent calls** on member profiles share the same per-browser tag settings. **Claude Code** and **Codex** are shown by default; the **Standard** badge for ingest calls is hidden by default. Use the tag controls in either section to show, hide, or rename each source badge, or reset to the defaults. These settings affect only badge display, not which calls appear, subagent badges, or usage reporting.
 

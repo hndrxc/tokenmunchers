@@ -73,7 +73,8 @@ export function Dashboard(props: DashboardProps) {
     const t = setInterval(() => {
       const n = Date.now();
       setNow(n);
-      if (n - props.serverNow > 30_000) router.refresh();
+      if (document.hidden) return;
+      if (n - props.serverNow > 5 * 60_000) router.refresh();
       if (utcDay(n) !== props.todayKey) router.refresh();
     }, 5000);
     setNow(Date.now());
